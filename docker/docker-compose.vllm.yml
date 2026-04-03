@@ -1,0 +1,35 @@
+# vLLM backend: PagedAttention + continuous batching handled inside vLLM AsyncEngine.
+# Image: NGC tritonserver *-vllm-python-py3
+#
+#   docker compose -f docker/docker-compose.vllm.yml up --pull always
+#
+# Only the vllm_llava model directory is required under model_repo (see triton/model_repo/vllm_llava).
+services:
+  tritonserver:
+    image: nvcr.io/nvidia/tritonserver:24.12-vllm-python-py3
+    runtime: nvidia
+    environment:
+      NVIDIA_VISIBLE_DEVICES: "0"
+      HF_HOME: /cache/hf
+      HUGGING_FACE_HUB_TOKEN: ${HF_TOKEN:-}
+    volumes:
+      - ../triton/repos/vllm:/models
+      - hf_cache:/cache/hf
+    shm_size: "2gb"
+    ulimits:
+      memlock: -1
+      stack: 67108864
+    ports:
+      - "8000:8000"
+      - "8001:8001"
+      - "8002:8002"
+    command:
+      [
+        "tritonserver",
+        "--model-repository=/models",
+        "--log-verbose=0",
+        "--exit-timeout-secs=120",
+      ]
+
+volumes:
+  hf_cache:

@@ -1,0 +1,37 @@
+# Baseline PyTorch LLaVA via Triton Python backend (single 16GB GPU).
+# Linux host with NVIDIA Container Toolkit recommended.
+#
+#   export HF_TOKEN=...   # if your HF model requires auth
+#   docker compose -f docker/docker-compose.pytorch.yml up --pull always
+#
+# Model repository path is relative to repo root.
+services:
+  tritonserver:
+    image: nvcr.io/nvidia/tritonserver:24.12-py3
+    runtime: nvidia
+    environment:
+      NVIDIA_VISIBLE_DEVICES: "0"
+      HF_HOME: /cache/hf
+      HF_MODEL_ID: llava-hf/llava-1.5-7b-hf
+      HUGGING_FACE_HUB_TOKEN: ${HF_TOKEN:-}
+    volumes:
+      - ../triton/repos/pytorch:/models
+      - hf_cache:/cache/hf
+    shm_size: "2gb"
+    ulimits:
+      memlock: -1
+      stack: 67108864
+    ports:
+      - "8000:8000"
+      - "8001:8001"
+      - "8002:8002"
+    command:
+      [
+        "tritonserver",
+        "--model-repository=/models",
+        "--log-verbose=0",
+        "--exit-timeout-secs=120",
+      ]
+
+volumes:
+  hf_cache:

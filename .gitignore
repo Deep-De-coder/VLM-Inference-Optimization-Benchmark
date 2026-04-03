@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+results/*.csv
+results/*.json
+results/*.nsys-rep
+results/*.qdrep
+results/*.ncu-rep
+*.sqlite
+.cache/
+hf_cache/

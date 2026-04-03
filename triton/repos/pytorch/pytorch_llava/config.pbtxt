@@ -1,0 +1,30 @@
+name: "pytorch_llava"
+backend: "python"
+max_batch_size: 0
+
+model_transaction_policy {
+  decoupled: true
+}
+
+input [
+  { name: "text_input" data_type: TYPE_STRING dims: [ 1 ] }
+  { name: "image" data_type: TYPE_STRING dims: [ -1 ] optional: true }
+  { name: "stream" data_type: TYPE_BOOL dims: [ 1 ] optional: true }
+  { name: "sampling_parameters" data_type: TYPE_STRING dims: [ 1 ] optional: true }
+  { name: "exclude_input_in_output" data_type: TYPE_BOOL dims: [ 1 ] optional: true }
+  { name: "return_num_output_tokens" data_type: TYPE_BOOL dims: [ 1 ] optional: true }
+]
+
+output [
+  { name: "text_output" data_type: TYPE_STRING dims: [ -1 ] }
+  { name: "num_output_tokens" data_type: TYPE_UINT32 dims: [ -1 ] }
+]
+
+instance_group [
+  { kind: KIND_GPU count: 1 gpus: [ 0 ] }
+]
+
+parameters: {
+  key: "FORCE_CPU_ONLY_INPUT_TENSORS"
+  value: { string_value: "no" }
+}

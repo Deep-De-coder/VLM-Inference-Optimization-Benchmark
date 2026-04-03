@@ -1,0 +1,10 @@
+{
+  "model": "llava-hf/llava-1.5-7b-hf",
+  "trust_remote_code": true,
+  "dtype": "float16",
+  "gpu_memory_utilization": 0.88,
+  "max_model_len": 4096,
+  "enforce_eager": false,
+  "disable_log_stats": false,
+  "enable_chunked_prefill": true
+}

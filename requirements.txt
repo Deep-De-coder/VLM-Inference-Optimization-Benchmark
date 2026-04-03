@@ -1,0 +1,5 @@
+# Host-side benchmark client (Linux/WSL recommended; install on same machine as GPU for nvidia-smi sampling)
+numpy>=1.24.0
+tritonclient[grpc]>=2.40.0
+requests>=2.31.0
+pynvml>=11.5.0

@@ -1,0 +1,30 @@
+# TensorRT-LLM + Triton (multimodal ensemble). Mount a **pre-built** model repository produced by
+# tensorrtllm_backend fill_template + TensorRT-LLM engine build (see README.md).
+#
+#   export TRTLLM_MODEL_REPO=/path/to/multimodal_ifb
+#   docker compose -f docker/docker-compose.trtllm.yml up
+#
+# Default below expects you to copy/link your filled repo to ./triton/tensorrtllm_model_repo
+services:
+  tritonserver:
+    image: nvcr.io/nvidia/tritonserver:24.12-trtllm-python-py3
+    runtime: nvidia
+    environment:
+      NVIDIA_VISIBLE_DEVICES: "0"
+    volumes:
+      - ${TRTLLM_MODEL_REPO:-../triton/tensorrtllm_model_repo}:/models
+    shm_size: "2gb"
+    ulimits:
+      memlock: -1
+      stack: 67108864
+    ports:
+      - "8000:8000"
+      - "8001:8001"
+      - "8002:8002"
+    command:
+      [
+        "tritonserver",
+        "--model-repository=/models",
+        "--log-verbose=0",
+        "--exit-timeout-secs=120",
+      ]
