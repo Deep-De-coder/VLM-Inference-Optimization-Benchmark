@@ -1,0 +1,18 @@
+{
+  "seed": 2,
+  "page_size": [1024, 1024],
+  "page_counts": [1, 2, 3, 4, 5, 6, 7, 8],
+  "max_tokens": 1024,
+  "timeout_s": 900,
+  "cooldown_s": 5,
+  "max_swap_gb": 6.0,
+  "runtime_context": "ollama default, unchanged: num_ctx=4096 (vram-based default; ollama ps CONTEXT 4096)",
+  "targets": [
+    {
+      "runtime": "ollama",
+      "runtime_version": "0.40.21",
+      "base_url": "http://localhost:11434/v1",
+      "model": "gemma3:4b"
+    }
+  ]
+}

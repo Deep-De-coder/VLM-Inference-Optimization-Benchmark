@@ -1,0 +1,28 @@
+0.00.001.837 I srv  llama_server: initializing ...
+0.00.132.992 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.135.158 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.137.792 I srv    load_model: loading model '/Users/deep/models/qwen35-122b/Qwen3.5-122B-A10B.i1-IQ1_S.gguf'
+0.01.622.920 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.11.062.711 I cmn          init: llama threadpool init, n_threads = 4
+0.12.263.743 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+0.12.263.745 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+0.12.263.745 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+0.12.772.177 I srv    load_model: loaded multimodal model, '/Users/deep/models/qwen35-122b/mmproj-Qwen_Qwen3.5-122B-A10B-f16.gguf'
+0.13.183.422 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+0.13.195.796 I srv  server_run_i: model loaded
+0.13.196.268 I srv  server_on_li: listening on http://127.0.0.1:8080
+0.29.953.228 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.29.953.577 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.31.384.781 E ggml_metal_synchronize: error: command buffer 0 failed with status 5
+0.31.385.024 E error: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory)
+0.31.623.206 E ggml_metal_graph_compute: backend is in error state from a previous command buffer failure - recreate the backend to recover
+0.31.623.218 E graph_compute: ggml_backend_sched_graph_compute_async failed with error -1
+0.31.623.223 E process_ubatch: failed to compute graph, compute status: -1
+0.31.623.237 W decode: removing memory module entries for seq_id = 0, pos = [0, +inf)
+0.31.623.312 E srv        decode: Compute error. off = 0, n_batch = 2048, ret = -3
+0.31.623.318 E srv    send_error: task id = 0, error: Compute error.
+0.31.623.323 I slot      release: id  0 | task 0 | stop processing: n_tokens = 4, truncated = 0
+0.31.623.372 W srv          stop: cancel task, id_task = 0
+0.31.623.752 E srv  update_slots: decode() failed: Compute error.
+1.06.518.589 I srv    operator(): operator(): cleaning up before exit...

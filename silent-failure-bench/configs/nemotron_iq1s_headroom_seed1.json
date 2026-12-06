@@ -1,0 +1,19 @@
+{
+  "seed": 1,
+  "page_size": [1024, 1024],
+  "page_counts": [1, 2, 3, 4, 5, 6, 7, 8],
+  "max_tokens": 1024,
+  "timeout_s": 1800,
+  "cooldown_s": 5,
+  "max_swap_gb": 6.0,
+  "runtime_context": "llama.cpp 1.1.1 (build 12977, commit 1579b0254) upstream llama-server (no Ollama compat layer). NON-DEFAULT flags (headroom): --no-mmproj-offload (run vision encoder on CPU), --fit-target 4096 (leave ~4GB GPU free instead of ~1GB), -c 12288 (explicit context; ~1100 tokens/page so 8 pages exceed 4096). Plus --jinja --port 8080 -np 1 --log-file results/llamaserver_nemotron_iq1s_headroom.log. n_ctx=12288 per GET /props. Thinking off via chat_template_kwargs.enable_thinking=false. Model ~20.24GB incl mmproj, above 19.1GB GPU working-set limit, below 24GB RAM; mmap default (no --mlock/--no-mmap); iogpu.wired_limit_mb=0 (default).",
+  "targets": [
+    {
+      "runtime": "llama.cpp",
+      "runtime_version": "1.1.1 (build 12977, commit 1579b0254)",
+      "base_url": "http://localhost:8080/v1",
+      "model": "nemotron-bolt-74b-a9b-UD-IQ1_S",
+      "extra_body": {"chat_template_kwargs": {"enable_thinking": false}}
+    }
+  ]
+}

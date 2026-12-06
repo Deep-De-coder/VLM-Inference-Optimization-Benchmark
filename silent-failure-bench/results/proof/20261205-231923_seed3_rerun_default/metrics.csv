@@ -1,0 +1,11 @@
+time,phase,shot,swap_used,pressure_level,battery,ollama_ps
+23:19:23,start,000_start.png,1066.19M,1,"4%; charging",""
+23:19:54,during,001_during.png,1042.19M,1,"5%; charging","gemma3:4b 68ceab7e468a 2.3 GB 100% GPU 4096 llamacpp 4 minutes from now "
+23:20:25,during,002_during.png,946.19M,1,"6%; charging","gemma3:4b 68ceab7e468a 2.3 GB 100% GPU 4096 llamacpp 4 minutes from now "
+23:20:57,during,003_during.png,938.19M,1,"6%; charging","gemma3:4b 68ceab7e468a 2.3 GB 100% GPU 4096 llamacpp 4 minutes from now "
+23:21:28,during,004_during.png,938.19M,1,"7%; charging","gemma3:4b 68ceab7e468a 2.3 GB 100% GPU 4096 llamacpp 4 minutes from now "
+23:21:58,during,005_during.png,930.19M,1,"7%; charging","gemma3:4b 68ceab7e468a 2.3 GB 100% GPU 4096 llamacpp 4 minutes from now "
+23:22:29,during,006_during.png,930.19M,1,"8%; charging","gemma3:4b 68ceab7e468a 2.3 GB 100% GPU 4096 llamacpp 4 minutes from now "
+23:22:59,during,007_during.png,930.19M,1,"8%; charging","gemma3:4b 68ceab7e468a 2.3 GB 100% GPU 4096 llamacpp 4 minutes from now "
+23:23:30,during,008_during.png,930.19M,1,"8%; charging","gemma3:4b 68ceab7e468a 2.3 GB 100% GPU 4096 llamacpp 4 minutes from now "
+23:23:53,end,009_end.png,930.19M,1,"9%; charging","gemma3:4b 68ceab7e468a 2.3 GB 100% GPU 4096 llamacpp 4 minutes from now "

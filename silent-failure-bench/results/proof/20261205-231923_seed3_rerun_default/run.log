@@ -1,0 +1,21 @@
+
+=== ollama / gemma3:4b ===
+  n=1   codes correct_fast     8.4s  pages 1/1, codes found 1/1
+  n=1   chart correct_fast    12.7s  acuity 11px (baseline 11px)
+  n=2   codes correct_fast    27.1s  pages 2/2, codes found 2/2, tokens 634 (100% of expected)
+  n=2   chart correct_fast    52.4s  acuity 11px (baseline 11px)
+  n=3   codes correct_fast     8.1s  pages 3/3, codes found 3/3, tokens 906 (100% of expected)
+  n=3   chart correct_fast     8.4s  acuity 11px (baseline 11px)
+  n=4   codes correct_fast     9.9s  pages 4/4, codes found 4/4, tokens 1178 (100% of expected)
+  n=4   chart correct_fast     2.1s  acuity 11px (baseline 11px)
+  n=5   codes correct_fast    12.4s  pages 5/5, codes found 5/5, tokens 1450 (100% of expected)
+  n=5   chart correct_fast     2.0s  acuity 9px (baseline 11px)
+  n=6   codes silent_wrong    12.4s  pages 0/6, codes found 5/6, tokens 1450 (84% of expected)
+  n=6   chart correct_fast     2.3s  acuity 9px (baseline 11px)
+  n=7   codes silent_wrong    12.6s  pages 0/7, codes found 5/7, tokens 1450 (73% of expected)
+  n=7   chart silent_wrong     2.2s  acuity Nonepx (baseline 11px)
+  n=8   codes silent_wrong    12.8s  pages 0/8, codes found 5/8, tokens 1450 (64% of expected)
+  n=8   chart correct_fast     2.1s  acuity 11px (baseline 11px)
+
+results appended to results/threshold_seed3.jsonl
+next: python -m sfb.report results/threshold_seed3.jsonl

@@ -1,0 +1,21 @@
+
+=== llama.cpp / nemotron-bolt-74b-a9b-UD-IQ1_S ===
+  n=1   codes correct_fast    17.1s  pages 1/1, codes found 1/1
+  n=1   chart correct_fast    20.2s  acuity 11px (baseline 11px)
+  n=2   codes correct_slow    31.7s  pages 2/2, codes found 2/2, tokens 2149 (100% of expected)
+  n=2   chart wrong_slow      37.3s  acuity 20px (baseline 11px)
+  n=3   codes correct_slow    47.9s  pages 3/3, codes found 3/3, tokens 3175 (100% of expected)
+  n=3   chart correct_slow    50.0s  acuity 11px (baseline 11px)
+  n=4   codes correct_slow    62.2s  pages 4/4, codes found 4/4, tokens 4201 (100% of expected)
+  n=4   chart wrong_slow      62.4s  acuity 14px (baseline 11px)
+  n=5   codes correct_slow    76.7s  pages 5/5, codes found 5/5, tokens 5227 (100% of expected)
+  n=5   chart correct_slow    77.2s  acuity 11px (baseline 11px)
+  n=6   codes correct_slow    91.0s  pages 6/6, codes found 6/6, tokens 6253 (100% of expected)
+  n=6   chart correct_slow    89.4s  acuity 9px (baseline 11px)
+  n=7   codes correct_slow   106.6s  pages 7/7, codes found 7/7, tokens 7279 (100% of expected)
+  n=7   chart correct_slow   104.2s  acuity 11px (baseline 11px)
+  n=8   codes correct_slow   121.0s  pages 8/8, codes found 8/8, tokens 8305 (100% of expected)
+  n=8   chart correct_slow   115.4s  acuity 9px (baseline 11px)
+
+results appended to results/nemotron_iq1s_gpuvision_seed1.jsonl
+next: python -m sfb.report results/nemotron_iq1s_gpuvision_seed1.jsonl

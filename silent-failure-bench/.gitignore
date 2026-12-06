@@ -1,0 +1,8 @@
+# Screenshots are full-display captures and can show private things on screen.
+# Only one checked frame (btop mid-run) is kept in git; the rest stay on the machine that ran the benchmark.
+results/proof/**/*.png
+!results/proof/20261206-152718_nemotron-iq1s-headroom_seed1/000_start.png
+sample_pages/
+__pycache__/
+*.pyc
+config.json

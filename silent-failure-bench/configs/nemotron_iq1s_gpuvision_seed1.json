@@ -1,0 +1,19 @@
+{
+  "seed": 1,
+  "page_size": [1024, 1024],
+  "page_counts": [1, 2, 3, 4, 5, 6, 7, 8],
+  "max_tokens": 1024,
+  "timeout_s": 3600,
+  "cooldown_s": 5,
+  "max_swap_gb": 6.0,
+  "runtime_context": "llama.cpp 1.1.1, vision encoder on GPU (no --no-mmproj-offload), --fit-target 4096, -c 12288, mmap on, timeout_s 3600",
+  "targets": [
+    {
+      "runtime": "llama.cpp",
+      "runtime_version": "1.1.1 (build 12977, commit 1579b0254)",
+      "base_url": "http://localhost:8080/v1",
+      "model": "nemotron-bolt-74b-a9b-UD-IQ1_S",
+      "extra_body": {"chat_template_kwargs": {"enable_thinking": false}}
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+
+=== llama.cpp / nemotron-bolt-74b-a9b-UD-IQ1_S ===
+  n=1   codes correct_slow   565.6s  pages 1/1, codes found 1/1
+  n=1   chart correct_slow   604.9s  acuity 11px (baseline 11px)
+  n=2   codes correct_slow  1235.5s  pages 2/2, codes found 2/2, tokens 2149 (100% of expected)
+  n=2   chart wrong_slow    1278.4s  acuity 20px (baseline 11px)
+  n=3   codes loud_failure  1800.0s  timeout: timed out
+  [stop] loud failure; larger documents would fail the same way
+
+results appended to results/nemotron_iq1s_headroom_seed1.jsonl
+next: python -m sfb.report results/nemotron_iq1s_headroom_seed1.jsonl

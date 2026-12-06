@@ -1,0 +1,29 @@
+{
+  "seed": 1,
+  "page_size": [1024, 1024],
+  "page_counts": [1, 2, 4, 8, 16, 32],
+  "max_tokens": 1024,
+  "timeout_s": 900,
+  "cooldown_s": 5,
+  "max_swap_gb": 6.0,
+  "targets": [
+    {
+      "runtime": "ollama",
+      "runtime_version": "paste output of: ollama --version",
+      "base_url": "http://localhost:11434/v1",
+      "model": "REPLACE_WITH_A_VISION_MODEL_FROM_ollama_list"
+    },
+    {
+      "runtime": "llama.cpp",
+      "runtime_version": "paste output of: llama-server --version",
+      "base_url": "http://localhost:8080/v1",
+      "model": "REPLACE_WITH_THE_MODEL_NAME_llama-server_IS_SERVING"
+    },
+    {
+      "runtime": "mlx-vlm",
+      "runtime_version": "paste output of: pip show mlx-vlm",
+      "base_url": "http://localhost:8081/v1",
+      "model": "REPLACE_WITH_AN_MLX_VISION_MODEL_e.g._mlx-community/Qwen3-VL-4B-Instruct-3bit"
+    }
+  ]
+}
